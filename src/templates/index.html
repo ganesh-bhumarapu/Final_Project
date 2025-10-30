@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Intrusion Detection System</title>
+  <style>
+    body {
+      background-color: #0b132b;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+    }
+    h1 { color: #5bc0be; }
+    form {
+      margin: 20px auto;
+      width: 60%;
+      background: #1c2541;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    input {
+      margin: 3px;
+      padding: 6px;
+      width: 120px;
+    }
+    button, select {
+      background: #5bc0be;
+      color: #fff;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover, select:hover {
+      background: #3aafa9;
+    }
+    .prediction {
+      margin-top: 20px;
+      font-size: 1.4em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚀 Intrusion Detection System</h1>
+
+  <form action="/predict" method="POST" id="predictForm">
+    {% for i in range(1, 42) %}
+      <input type="text" name="f{{i}}" id="f{{i}}" placeholder="f{{i}}" required>
+      {% if i % 7 == 0 %}<br>{% endif %}
+    {% endfor %}
+    <br>
+
+    <select id="exampleType">
+      <option value="normal">🟢 Normal Traffic</option>
+      <option value="neptune">🔴 Neptune Attack</option>
+      <option value="smurf">🔴 Smurf Attack</option>
+      <option value="back">🔴 Backdoor Attack</option>
+      <option value="teardrop">🔴 Teardrop Attack</option>
+    </select>
+    <button type="button" onclick="loadExample()">Load Example</button>
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if prediction %}
+  <div class="prediction" style="color:{{color}};">
+    {{prediction}}
+  </div>
+  {% endif %}
+
+  <script>
+    async function loadExample() {
+      const type = document.getElementById("exampleType").value;
+      const res = await fetch("/example_input?type=" + type);
+      const data = await res.json();
+      for (const [key, value] of Object.entries(data)) {
+        const el = document.getElementById(key);
+        if (el) el.value = value;
+      }
+    }
+  </script>
+</body>
+</html>

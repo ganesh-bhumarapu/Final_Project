@@ -1,0 +1,8 @@
+{
+  "model_path": "experiments/final_model\\svm_final_C56.391751_gamma0.974801.joblib",
+  "C": 56.39175108863434,
+  "gamma": 0.9748008492231248,
+  "best_f1": 0.9822037229565945,
+  "selected_indices_path": "experiments/preprocessors/feature_list_indices.joblib",
+  "selected_feature_names_path": "experiments/preprocessors/feature_list_names.joblib"
+}
